@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Алибаба - Монгол хэрэглэгчдийн сэтгэгдэл | Санхүүгийн эрх чөлөө</title>
+    <!-- Font Awesome 6 (icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Animate.css core (relying on custom keyframes but keep light) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fffaf5 0%, #ffefe2 100%);
+            font-family: 'Inter', sans-serif;
+            color: #2e1b0c;
+            padding: 2rem 1.5rem;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .testimonial-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Alibaba style */
+        .alibaba-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 0.9rem 2rem;
+            border-radius: 80px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(255, 106, 0, 0.15);
+            border: 1px solid rgba(255, 106, 0, 0.3);
+            animation: floatHeader 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes floatHeader {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alibaba-icon {
+            background: linear-gradient(135deg, #ff6a00, #e75500);
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(255, 106, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .alibaba-icon:hover {
+            transform: scale(1.07) rotate(2deg);
+            box-shadow: 0 12px 24px rgba(255, 106, 0, 0.4);
+        }
+
+        .alibaba-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ff6a00, #e05a00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .badge-mongol {
+            background: #fff3e9;
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #c44500;
+            border: 1px solid #ffcdab;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s;
+        }
+
+        .stats {
+            background: rgba(255, 106, 0, 0.1);
+            padding: 0.45rem 1.3rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Hero title */
+        .hero-title {
+            text-align: center;
+            margin-bottom: 2.8rem;
+            animation: riseUp 0.8s ease-out;
+        }
+
+        @keyframes riseUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #d95300, #ffa257);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .hero-title p {
+            background: rgba(255, 255, 245, 0.9);
+            display: inline-block;
+            padding: 0.55rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #bc541e;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Controls */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0 30px;
+            gap: 18px;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 70px;
+            padding: 0.3rem 0.3rem 0.3rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid #ffcfaa;
+            transition: all 0.25s;
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.2);
+            border-color: #ff8c42;
+            transform: scale(1.01);
+        }
+
+        .search-box input {
+            border: none;
+            padding: 12px 0;
+            font-size: 0.95rem;
+            width: 250px;
+            outline: none;
+            background: transparent;
+            font-weight: 500;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 6px 20px;
+            border-radius: 60px;
+            border: 1px solid #ffdbbc;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .pagination button {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50px;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            font-weight: 700;
+            color: #78461f;
+        }
+
+        .pagination button.active-page {
+            background: #ff6a00;
+            color: white;
+            transform: scale(1.08);
+            box-shadow: 0 4px 10px rgba(255, 106, 0, 0.3);
+        }
+
+        .pagination button:hover:not(.active-page) {
+            background: #ffead9;
+            transform: translateY(-2px);
+        }
+
+        .counter-info {
+            background: white;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #c0561c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+
+        /* Grid cards */
+        .grid-testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        /* Carte elegante */
+        .testimonial-card {
+            background: #ffffff;
+            border-radius: 36px;
+            padding: 1.7rem;
+            box-shadow: 0 18px 35px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.2, 0.95, 0.4, 1.1);
+            border: 1px solid rgba(255, 106, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            opacity: 0;
+            transform: translateY(25px);
+            animation: cardGlide 0.55s forwards;
+        }
+
+        @keyframes cardGlide {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 30px 50px -15px rgba(255, 106, 0, 0.35);
+            border-color: #ffb77c;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ff6a00, #ffbf82, #ff9f4a);
+            border-radius: 36px 36px 0 0;
+            transition: height 0.2s;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .avatar {
+            width: 68px;
+            height: 68px;
+            background: linear-gradient(135deg, #fff3e8, #ffe8db);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #c44500;
+            box-shadow: 0 10px 18px rgba(0,0,0,0.05);
+            border: 2px solid white;
+            outline: 1px solid #ffbd86;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover .avatar {
+            transform: scale(1.03);
+            background: #ffe3d4;
+        }
+
+        .avatar i {
+            font-size: 34px;
+        }
+
+        .identity h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #2c1c0c;
+        }
+
+        .identity .full-name {
+            font-size: 0.8rem;
+            background: #fff2e9;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 6px;
+            color: #ff6a00;
+            font-weight: 700;
+        }
+
+        .testimonial-quote {
+            background: #fef9f3;
+            padding: 1.1rem 1.3rem;
+            border-radius: 28px;
+            border-left: 6px solid #ffaa66;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: #3b2a1c;
+            margin: 0.6rem 0 1rem 0;
+            font-weight: 500;
+        }
+
+        .testimonial-quote i.fa-quote-left {
+            color: #ff8c42;
+            margin-right: 8px;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .money-highlight {
+            background: #ffeedd;
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            font-weight: 800;
+            color: #c44600;
+            font-size: 0.92rem;
+        }
+
+        .footer-meta {
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+            align-items: center;
+            margin-top: 12px;
+            border-top: 1px dashed #ffdec6;
+            padding-top: 14px;
+            font-size: 0.8rem;
+            color: #b35f2a;
+        }
+
+        .rating {
+            color: #ff8c2c;
+            letter-spacing: 2px;
+            background: #fff2e2;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+
+        /* animation loader / ripple */
+        .no-results {
+            grid-column: 1/-1;
+            background: #fff6ef;
+            border-radius: 70px;
+            padding: 3rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: 1px solid #ffcdab;
+            animation: gentlePulse 1.5s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0% { background: #fff6ef; }
+            50% { background: #ffe8dc; }
+            100% { background: #fff6ef; }
+        }
+
+        footer {
+            margin-top: 3.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #c98148;
+            border-top: 1px solid #ffddc4;
+            padding-top: 1.8rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 1.2rem;
+            }
+            .grid-testimonials {
+                grid-template-columns: 1fr;
+            }
+            .hero-title h1 {
+                font-size: 1.6rem;
+            }
+            .search-box input {
+                width: 150px;
+            }
+            .alibaba-header {
+                justify-content: center;
+            }
+        }
+
+        /* Smooth button animations */
+        button {
+            cursor: pointer;
+        }
+
+        .pagination button:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body>
+<div class="testimonial-container">
+    <!-- Header Alibaba avec style mongol moderne -->
+    <div class="alibaba-header">
+        <div class="logo-area">
+            <div class="alibaba-icon">
+                <i class="fab fa-alipay"></i>
+            </div>
+            <div class="logo-text">Alibaba<span style="font-weight:600"> Global</span></div>
+        </div>
+        <div class="badge-mongol">
+            <i class="fas fa-mountain-sun"></i> Монгол хэрэглэгчид · Амжилтын түүх
+        </div>
+        <div class="stats">
+            <i class="fas fa-chart-line"></i> 200+ амжилттай бизнес эрхлэгч
+        </div>
+    </div>
+
+    <div class="hero-title">
+        <h1><i class="fas fa-hand-holding-heart"></i> "Алибаба надад санхүүгийн эрх чөлөөг авчирсан"</h1>
+        <p>🇲🇳 Гэрээсээ ажиллах · Сарын 9 сая ₮ ба түүнээс дээш орлого</p>
+    </div>
+
+    <div class="controls-bar">
+        <div class="search-box">
+            <i class="fas fa-search" style="color:#ff7b2c;"></i>
+            <input type="text" id="searchInput" placeholder="Нэр хайх ...">
+        </div>
+        <div class="counter-info" id="resultCounter"></div>
+        <div class="pagination" id="paginationControls"></div>
+    </div>
+
+    <div id="testimonialsGrid" class="grid-testimonials"></div>
+    <footer>
+        <i class="fas fa-globe-asia"></i> Alibaba Монгол — Санхүүгийн эрх чөлөөний түнш
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // БҮТЭН 200 МОНГОЛ НЭР (өгөгдсөн жагсаалт, яг 200)
+    // --------------------------------------------------------------
+    const fullNamesList = [
+        "Бат-Эрдэнэ Ганболд", "Тэмүүлэн Энхбаяр", "Наранбаатар Батжаргал", "Мөнх-Эрдэнэ Доржсүрэн", "Эрдэнэбат Түмэнбаяр",
+        "Алтаншагай Ганбаатар", "Билэгт Энхтүвшин", "Түвшинбаяр Батмөнх", "Гантулга Жаргалсайхан", "Энх-Амгалан Отгонбаяр",
+        "Сүхбат Лхагвасүрэн", "Баярсайхан Цэрэндорж", "Чулуунбат Пүрэвжав", "Ган-Эрдэнэ Дашдорж", "Отгонбаяр Энхболд",
+        "Батбаяр Гомбосүрэн", "Мөнхбаяр Нэргүй", "Энхжаргал Цолмон", "Ганболд Доржпалам", "Алтангэрэл Батсүх",
+        "Батжаргал Энхбат", "Мөнхзул Ганпүрэв", "Энхболд Цэрэн", "Батсайхан Лхагва", "Наран Гэрэл",
+        "Батдэлгэр Отгон", "Энхтуяа Ганбат", "Цэрэндулам Даш", "Мөнхчимэг Дорж", "Ариунаа Пүрэв",
+        "Оюун-Эрдэнэ Бат", "Сарангэрэл Жаргал", "Болормаа Наран", "Хулан Түмэн", "Эрдэнэтуяа Ган",
+        "Номуун Батсайхан", "Цолмонбаяр Энх", "Батбаатар Лхагва", "Ганбаатар Отгон", "Энхзаяа Цэрэн",
+        "Баатаржав Пүрэв", "Мөнхгэрэл Дорж", "Түвшинжаргал Ганболд", "Эрдэнэбилэг Батбаяр", "Батпүрэв Наран",
+        "Ганбат Энхтуяа", "Жаргалсайхан Мөнх", "Цэрэндорж Батболд", "Отгонжаргал Энх", "Дашдорж Ганболд",
+        "Бат-Эрдэнэ Цэрэн", "Мөнхбат Ган", "Энхбаяр Пүрэв", "Ганболд Бат", "Цэрэнжав Дорж",
+        "Батболд Энх", "Мөнх-Эрдэнэ Ган", "Эрдэнэбат Цэрэн", "Ган-Эрдэнэ Бат", "Түмэнбаяр Энх",
+        "Батбаяр Ганболд", "Отгонбаяр Цэрэн", "Энх-Амгалан Бат", "Билэгт Ган", "Түвшин Энхбаяр",
+        "Ганбаатар Батбаяр", "Сүхбат Цэрэндорж", "Баярсайхан Ганболд", "Чулуун Бат-Эрдэнэ", "Отгон Энх",
+        "Батдэлгэр Ган", "Энхжаргал Бат", "Цолмон Ганболд", "Мөнхчимэг Бат", "Ариунаа Ган",
+        "Оюун Батбаяр", "Сарангэрэл Ганболд", "Болормаа Энх", "Хулан Бат", "Эрдэнэтуяа Ганболд",
+        "Номуун Энх", "Цолмонбаяр Бат", "Батбаатар Ган", "Ганбаатар Энх", "Энхзаяа Бат",
+        "Баатаржав Ган", "Мөнхгэрэл Бат", "Түвшинжаргал Энх", "Эрдэнэбилэг Ган", "Батпүрэв Энх",
+        "Ганбат Бат", "Жаргалсайхан Энх", "Цэрэндорж Ган", "Отгонжаргал Бат", "Дашдорж Энх",
+        "Бат-Эрдэнэ Ганболд", "Мөнхбат Энх", "Энхбаяр Ган", "Ганболд Энхбаяр", "Цэрэнжав Ган",
+        "Батболд Ганболд", "Мөнх-Эрдэнэ Энх", "Эрдэнэбат Ганболд", "Ган-Эрдэнэ Энх", "Түмэнбаяр Ган",
+        "Батбаяр Энх", "Отгонбаяр Ган", "Энх-Амгалан Ганболд", "Билэгт Энх", "Түвшин Ган",
+        "Ганбаатар Энхбаяр", "Сүхбат Ган", "Баярсайхан Энх", "Чулуун Ганболд", "Отгон Ган",
+        "Батдэлгэр Энх", "Энхжаргал Ган", "Цолмон Энх", "Мөнхчимэг Ганболд", "Ариунаа Энх",
+        "Оюун Ган", "Сарангэрэл Энх", "Болормаа Ган", "Хулан Энх", "Эрдэнэтуяа Энхбаяр",
+        "Номуун Ган", "Цолмонбаяр Энхбаяр", "Батбаатар Энх", "Ганбаатар Ган", "Энхзаяа Энх",
+        "Баатаржав Энхбаяр", "Мөнхгэрэл Энх", "Түвшинжаргал Ган", "Эрдэнэбилэг Энх", "Батпүрэв Ган",
+        "Ганбат Энх", "Жаргалсайхан Ганболд", "Цэрэндорж Энх", "Отгонжаргал Ган", "Дашдорж Ган",
+        "Бат-Эрдэнэ Энхбаяр", "Мөнхбат Ганболд", "Энхбаяр Энх", "Ганболд Ган", "Цэрэнжав Энх",
+        "Батболд Энхбаяр", "Мөнх-Эрдэнэ Ганболд", "Эрдэнэбат Энх", "Ган-Эрдэнэ Ган", "Түмэнбаяр Энх",
+        "Батбаяр Ган", "Отгонбаяр Энх", "Энх-Амгалан Энх", "Билэгт Ганболд", "Түвшин Энх",
+        "Ганбаатар Ган", "Сүхбат Энхбаяр", "Баярсайхан Ган", "Чулуун Энх", "Отгон Энхбаяр",
+        "Батдэлгэр Ганболд", "Энхжаргал Энх", "Цолмон Ган", "Мөнхчимэг Энх", "Ариунаа Ганболд",
+        "Оюун Энх", "Сарангэрэл Ган", "Болормаа Энхбаяр", "Хулан Ган", "Эрдэнэтуяа Энх",
+        "Номуун Энхбаяр", "Цолмонбаяр Ган", "Батбаатар Энхбаяр", "Ганбаатар Энх", "Энхзаяа Ганболд",
+        "Баатаржав Ган", "Мөнхгэрэл Энхбаяр", "Түвшинжаргал Энх", "Эрдэнэбилэг Ганболд", "Батпүрэв Энхбаяр",
+        "Ганбат Ган", "Жаргалсайхан Энхбаяр", "Цэрэндорж Ганболд", "Отгонжаргал Энх", "Дашдорж Энхбаяр",
+        "Бат-Эрдэнэ Ган", "Мөнхбат Энхбаяр", "Энхбаяр Ганболд", "Ганболд Энх", "Цэрэнжав Ганболд",
+        "Батболд Ган", "Мөнх-Эрдэнэ Энхбаяр", "Эрдэнэбат Ган", "Ган-Эрдэнэ Энхбаяр", "Түмэнбаяр Ганболд",
+        "Батбаяр Энхбаяр", "Отгонбаяр Ганболд", "Энх-Амгалан Ган", "Билэгт Энхбаяр", "Түвшин Ганболд"
+    ];
+    
+    // Сэтгэгдлийн загварууд (санхүүгийн эрх чөлөө, 9 сая+, огноогүй)
+    const testimonialTemplatesMn = [
+        (firstName) => `💸 Алибаба-гийн ачаар би санхүүгийн хувьд бүрэн эрх чөлөөтэй болсон. Би гэрээсээ ажиллаж, сар бүр <span class="money-highlight">9 сая төгрөгөөс илүү</span> орлоготой байна. Экспортын ачаар бизнес минь цэцэглэж байна.`,
+        (firstName) => `🏡 Өмнө нь жижиг цехтэй байсан бол одоо гэрийнхээ буйдан дээрээ бүгдийг удирддаг. Алибаба дэлхийн үйлчлүүлэгчид хүрэх боломж олгосон. Сүүлийн орлого <span class="money-highlight">12 сая ₮</span> ба өссөөр л байна.`,
+        (firstName) => `📈 Би санхүүгийн хувьд бие даасан болно гэж хэзээ ч төсөөлөөгүй. Өдөр бүр гэрээсээ ажиллаж, сарын орлого <span class="money-highlight">9 сая төгрөгөөс давж</span> байна. Алибаба баярлалаа.`,
+        (firstName) => `🌟 Алибаба-д итгэдэг найдвартай ханган нийлүүлэгчдийг олсон. Миний бизнес зөвхөн компьютерээр ажилладаг, сард <span class="money-highlight">9-15 сая ₮</span> олдог. Бүрэн эрх чөлөө.`,
+        (firstName) => `🚀 Алибаба миний амьдралыг өөрчилсөн. Би гэрээсээ ажилладаг, ямар ч хязгаарлалтгүй. Сүүлийн улиралд <span class="money-highlight">10.5 сая ₮</span>, энэ улиралд 15 сая болгоно.`,
+        (firstName) => `💼 Би өөрийн дарга болсон. Алибаба гайхалтай платформ өгсөн. Тогтвортой сарын орлого <span class="money-highlight">9,2 сая ₮</span>, гэртээ пижаматай ажилладаг. Мөрөөдөл биеллээ.`,
+        (firstName) => `🇲🇳 Бүрэн бие даасан байдал! Алибаба-гийн дропшиппингээр би сар бүр <span class="money-highlight">9 сая ₮-өөс дээш</span> авдаг. Гэр бүл маань бахархаж байна, би гэртээ стрессгүй ажиллана.`,
+        (firstName) => `💰 Би одоо хөдөөгийн монгол нутгаас онлайн бизнесээ удирддаг. Алибаба-гийн ачаар орлого <span class="money-highlight">11 сая төгрөгөөс хэтэрсэн</span>. Санхүүгийн болон газар зүйн эрх чөлөө!`,
+        (firstName) => `🏆 Баяртайгаар гэрчилж байна: Алибаба амжилтын түлхүүрийг миний гарт өгсөн. Би орчин үеийн гэртээ холбогдсон ажилладаг, сарын цалин <span class="money-highlight">9,8 сая ₮</span> бөгөөд энэ бол зөвхөн эхлэл.`,
+        (firstName) => `🔥 Оффис хэрэггүй болсон. Миний бизнес 100% онлайнаар явагдана, би Алибаба-аар эхэлсэн, өнөөдөр сард <span class="money-highlight">13 сая ₮</span> олдог. Санхүүгийн эрх чөлөө үнэлж баршгүй.`,
+        (firstName) => `✨ Зах зээлийн ачаар борлуулалтаа арав дахин нэмэгдүүлсэн. Би гэрээсээ цаг хугацааны хязгаарлалтгүй ажилладаг. Сүүлийн орлого <span class="money-highlight">9.5 сая ₮</span>. Юутай ч солихгүй.`,
+        (firstName) => `💎 Миний амьдралд хувьсгал хийсэн. Алибаба = хараат бус байдал. Тогтмол орлого <span class="money-highlight">9 сая ₮</span> ба түүнээс дээш. Бүх монголчуудад эхлэхийг зөвлөж байна.`
+    ];
+
+    function getRandomTestimonial(firstName) {
+        const idx = Math.floor(Math.random() * testimonialTemplatesMn.length);
+        return testimonialTemplatesMn[idx](firstName);
+    }
+
+    function getRandomRating() {
+        const rates = [4.7, 4.8, 4.9, 5.0, 4.9, 5.0, 4.8, 4.9, 5.0];
+        return rates[Math.floor(Math.random() * rates.length)];
+    }
+
+    function getAvatarIcon(name) {
+        const firstLetter = name.charAt(0);
+        if (firstLetter === 'Б' || firstLetter === 'Г') return '<i class="fas fa-user-astronaut"></i>';
+        if (firstLetter === 'Т' || firstLetter === 'М') return '<i class="fas fa-user-ninja"></i>';
+        if (firstLetter === 'Э' || firstLetter === 'О') return '<i class="fas fa-user-graduate"></i>';
+        if (firstLetter === 'Н' || firstLetter === 'Ц') return '<i class="fas fa-user-check"></i>';
+        return '<i class="fas fa-user-circle"></i>';
+    }
+
+    function getRatingStars(rating) {
+        const full = Math.floor(rating);
+        const half = rating % 1 >= 0.5;
+        let stars = '';
+        for (let i=0; i<full; i++) stars += '<i class="fas fa-star"></i>';
+        if (half) stars += '<i class="fas fa-star-half-alt"></i>';
+        for (let i=0; i<5-Math.ceil(rating); i++) stars += '<i class="far fa-star"></i>';
+        return stars;
+    }
+
+    // Бүх сэтгэгдлийг үүсгэх (огноо арилсан, зөвхөн нэр, үнэлгээ, ишлэл)
+    let testimonials = [];
+    for (let i=0; i<fullNamesList.length; i++) {
+        const fullName = fullNamesList[i];
+        const firstName = fullName.split(' ')[0];
+        testimonials.push({
+            id: i,
+            fullName: fullName,
+            firstName: firstName,
+            quote: getRandomTestimonial(firstName),
+            rating: getRandomRating(),
+            avatarHtml: getAvatarIcon(fullName)
+        });
+    }
+
+    // Хайлт, хуудаслалт
+    let currentPage = 1;
+    const itemsPerPage = 12;
+    let searchTerm = "";
+
+    function filterTestimonials() {
+        if (!searchTerm.trim()) return testimonials;
+        return testimonials.filter(t => t.fullName.toLowerCase().includes(searchTerm.toLowerCase()));
+    }
+
+    function render() {
+        let filtered = filterTestimonials();
+        const totalFiltered = filtered.length;
+        document.getElementById("resultCounter").innerHTML = `<i class="fas fa-users"></i> ${totalFiltered} амжилтын түүх`;
+
+        const totalPages = Math.ceil(totalFiltered / itemsPerPage);
+        if (currentPage > totalPages) currentPage = totalPages || 1;
+        const start = (currentPage - 1) * itemsPerPage;
+        const paginated = filtered.slice(start, start + itemsPerPage);
+
+        const grid = document.getElementById("testimonialsGrid");
+        if (paginated.length === 0) {
+            grid.innerHTML = `<div class="no-results"><i class="fas fa-search fa-2x" style="display:block; margin-bottom:12px;"></i> "${searchTerm}" -тай тохирох сэтгэгдэл олдсонгүй<br><span style="font-size:0.9rem;">Өөр нэр хайж үзнэ үү.</span></div>`;
+        } else {
+            grid.innerHTML = paginated.map((t, idx) => `
+                <div class="testimonial-card" style="animation-delay: ${idx * 0.03}s;">
+                    <div class="card-header">
+                        <div class="avatar">
+                            ${t.avatarHtml}
+                        </div>
+                        <div class="identity">
+                            <h3>${t.firstName}</h3>
+                            <div class="full-name">${t.fullName}</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-quote">
+                        <i class="fas fa-quote-left"></i> ${t.quote}
+                    </div>
+                    <div class="footer-meta">
+                        <div class="rating"><i class="fas fa-star-of-life" style="font-size:10px;"></i> ${getRatingStars(t.rating)} ${t.rating}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Хуудаслалтын удирдлага
+        const paginationDiv = document.getElementById("paginationControls");
+        if (totalPages <= 1) {
+            paginationDiv.innerHTML = `<span style="padding:0 12px; font-weight:500;">1/1</span>`;
+            return;
+        }
+        let pagesHtml = `<button id="prevPageBtn" ${currentPage === 1 ? 'disabled style="opacity:0.5"' : ''}><i class="fas fa-chevron-left"></i></button>`;
+        for (let i=1; i<=totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= currentPage-1 && i <= currentPage+1)) {
+                pagesHtml += `<button class="page-num ${i === currentPage ? 'active-page' : ''}" data-page="${i}">${i}</button>`;
+            } else if (i === currentPage-2 || i === currentPage+2) {
+                pagesHtml += `<span style="margin:0 4px;">...</span>`;
+            }
+        }
+        pagesHtml += `<button id="nextPageBtn" ${currentPage === totalPages ? 'disabled style="opacity:0.5"' : ''}><i class="fas fa-chevron-right"></i></button>`;
+        paginationDiv.innerHTML = pagesHtml;
+
+        document.querySelectorAll('.page-num').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                currentPage = parseInt(btn.dataset.page);
+                render();
+                window.scrollTo({ top: 450, behavior: 'smooth' });
+            });
+        });
+        const prevBtn = document.getElementById("prevPageBtn");
+        const nextBtn = document.getElementById("nextPageBtn");
+        if(prevBtn) prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) { currentPage--; render(); window.scrollTo({ top: 450, behavior: 'smooth' }); }
+        });
+        if(nextBtn) nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages) { currentPage++; render(); window.scrollTo({ top: 450, behavior: 'smooth' }); }
+        });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        currentPage = 1;
+        render();
+    });
+
+    render();
+</script>
+</body>
+</html>
